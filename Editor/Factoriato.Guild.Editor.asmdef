@@ -1,0 +1,7 @@
+{
+  "name": "Factoriato.Guild.Editor",
+  "rootNamespace": "Factoriato.Guild",
+  "references": ["Factoriato.Guild.Core", "Factoriato.Guild.Unity"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

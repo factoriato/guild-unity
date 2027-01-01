@@ -1,0 +1,14 @@
+{
+  "name": "com.factoriato.guild",
+  "displayName": "Guild",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "Guild for Unity: Squire (players, storage, Remote Config, Leaderboards, Co-op Sessions), Lantern (analytics and crashes) and Crossroads (experiments). Works with self-hosted Guild servers.",
+  "license": "MIT",
+  "author": { "name": "Factoriato", "url": "https://factoriato.com/guild/" },
+  "documentationUrl": "https://factoriato.com/guild/docs/",
+  "keywords": ["backend", "analytics", "remote config", "ab testing", "multiplayer", "leaderboards"],
+  "samples": [
+    { "displayName": "Guild sample", "description": "Every SDK call, including a 2-player local co-op test.", "path": "Samples~/Sample" }
+  ]
+}

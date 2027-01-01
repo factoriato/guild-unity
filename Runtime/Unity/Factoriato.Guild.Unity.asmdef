@@ -1,0 +1,7 @@
+{
+  "name": "Factoriato.Guild.Unity",
+  "rootNamespace": "Factoriato.Guild",
+  "references": ["Factoriato.Guild.Core"],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

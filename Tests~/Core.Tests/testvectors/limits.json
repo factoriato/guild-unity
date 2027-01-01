@@ -1,0 +1,8 @@
+{
+  "description": "Limits the SDKs check before sending, matching the servers (PRD §1.3, TECH_SPEC §5.2, §6.1, §6.4).",
+  "storage": { "max_value_bytes": 262144, "max_player_bytes": 1048576, "key_pattern": "^[a-z0-9_.-]{1,128}$" },
+  "events": { "max_event_bytes": 8192, "max_properties": 50, "max_property_bytes": 1024, "name_pattern": "^[a-z][a-z0-9_]{0,63}$", "max_batch_events": 500, "max_batch_bytes": 1048576 },
+  "crashes": { "max_report_bytes": 1048576, "max_breadcrumbs": 50 },
+  "join_codes": { "length": 6, "alphabet": "ABCDEFGHJKLMNPQRSTUVWXYZ23456789" },
+  "coop": { "min_players": 2, "max_players": 8, "max_payload_bytes": 1200 }
+}

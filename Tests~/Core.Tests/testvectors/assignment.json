@@ -1,0 +1,653 @@
+{
+  "description": "Crossroads assignment (TECH_SPEC §7.2): h = SHA-256(salt + ':' + player_id); alloc_bucket = uint64_be(h[0:8]) % 10000; variant_bucket = uint64_be(h[8:16]) % 10000; in = alloc_bucket \u003c allocation_pct * 100; variant = first whose cumulative weight \u003e variant_bucket. expected is '' when outside the allocation. Go, C# and GDScript must all pass these.",
+  "vectors": [
+    {
+      "salt": "exp_cabin_chaos_v2",
+      "player_id": "p_00000000",
+      "allocation_pct": 100,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 5000
+        },
+        {
+          "id": "b",
+          "weight": 5000
+        }
+      ],
+      "alloc_bucket": 9559,
+      "variant_bucket": 6654,
+      "expected": "b"
+    },
+    {
+      "salt": "exp_cabin_chaos_v2",
+      "player_id": "p_9e3779b2",
+      "allocation_pct": 50,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 3334
+        },
+        {
+          "id": "b",
+          "weight": 3333
+        },
+        {
+          "id": "c",
+          "weight": 3333
+        }
+      ],
+      "alloc_bucket": 5504,
+      "variant_bucket": 7337,
+      "expected": ""
+    },
+    {
+      "salt": "exp_cabin_chaos_v2",
+      "player_id": "p_3c6ef364",
+      "allocation_pct": 10,
+      "variants": [
+        {
+          "id": "rollout",
+          "weight": 10000
+        }
+      ],
+      "alloc_bucket": 8802,
+      "variant_bucket": 397,
+      "expected": ""
+    },
+    {
+      "salt": "exp_cabin_chaos_v2",
+      "player_id": "p_daa66d16",
+      "allocation_pct": 1,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 9000
+        },
+        {
+          "id": "b",
+          "weight": 1000
+        }
+      ],
+      "alloc_bucket": 5067,
+      "variant_bucket": 6140,
+      "expected": ""
+    },
+    {
+      "salt": "exp_cabin_chaos_v2",
+      "player_id": "p_78dde6c8",
+      "allocation_pct": 0.5,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 5000
+        },
+        {
+          "id": "b",
+          "weight": 5000
+        }
+      ],
+      "alloc_bucket": 594,
+      "variant_bucket": 7869,
+      "expected": ""
+    },
+    {
+      "salt": "exp_cabin_chaos_v2",
+      "player_id": "p_1715607a",
+      "allocation_pct": 0,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 3334
+        },
+        {
+          "id": "b",
+          "weight": 3333
+        },
+        {
+          "id": "c",
+          "weight": 3333
+        }
+      ],
+      "alloc_bucket": 3593,
+      "variant_bucket": 3616,
+      "expected": ""
+    },
+    {
+      "salt": "exp_cabin_chaos_v2",
+      "player_id": "p_b54cda2c",
+      "allocation_pct": 100,
+      "variants": [
+        {
+          "id": "rollout",
+          "weight": 10000
+        }
+      ],
+      "alloc_bucket": 9138,
+      "variant_bucket": 1306,
+      "expected": "rollout"
+    },
+    {
+      "salt": "exp_cabin_chaos_v2",
+      "player_id": "p_538453de",
+      "allocation_pct": 50,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 9000
+        },
+        {
+          "id": "b",
+          "weight": 1000
+        }
+      ],
+      "alloc_bucket": 5587,
+      "variant_bucket": 3388,
+      "expected": ""
+    },
+    {
+      "salt": "exp_cabin_chaos_v2",
+      "player_id": "p_f1bbcd90",
+      "allocation_pct": 10,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 5000
+        },
+        {
+          "id": "b",
+          "weight": 5000
+        }
+      ],
+      "alloc_bucket": 5682,
+      "variant_bucket": 6239,
+      "expected": ""
+    },
+    {
+      "salt": "exp_cabin_chaos_v2",
+      "player_id": "p_8ff34742",
+      "allocation_pct": 1,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 3334
+        },
+        {
+          "id": "b",
+          "weight": 3333
+        },
+        {
+          "id": "c",
+          "weight": 3333
+        }
+      ],
+      "alloc_bucket": 8823,
+      "variant_bucket": 3503,
+      "expected": ""
+    },
+    {
+      "salt": "exp_cabin_chaos_v2",
+      "player_id": "p_2e2ac0f4",
+      "allocation_pct": 0.5,
+      "variants": [
+        {
+          "id": "rollout",
+          "weight": 10000
+        }
+      ],
+      "alloc_bucket": 6816,
+      "variant_bucket": 3173,
+      "expected": ""
+    },
+    {
+      "salt": "exp_cabin_chaos_v2",
+      "player_id": "p_cc623aa6",
+      "allocation_pct": 0,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 9000
+        },
+        {
+          "id": "b",
+          "weight": 1000
+        }
+      ],
+      "alloc_bucket": 4797,
+      "variant_bucket": 9594,
+      "expected": ""
+    },
+    {
+      "salt": "exp_shop_layout",
+      "player_id": "p_0000000c",
+      "allocation_pct": 100,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 5000
+        },
+        {
+          "id": "b",
+          "weight": 5000
+        }
+      ],
+      "alloc_bucket": 6564,
+      "variant_bucket": 6104,
+      "expected": "b"
+    },
+    {
+      "salt": "exp_shop_layout",
+      "player_id": "p_9e3779be",
+      "allocation_pct": 50,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 3334
+        },
+        {
+          "id": "b",
+          "weight": 3333
+        },
+        {
+          "id": "c",
+          "weight": 3333
+        }
+      ],
+      "alloc_bucket": 3328,
+      "variant_bucket": 8899,
+      "expected": "c"
+    },
+    {
+      "salt": "exp_shop_layout",
+      "player_id": "p_3c6ef370",
+      "allocation_pct": 10,
+      "variants": [
+        {
+          "id": "rollout",
+          "weight": 10000
+        }
+      ],
+      "alloc_bucket": 34,
+      "variant_bucket": 3272,
+      "expected": "rollout"
+    },
+    {
+      "salt": "exp_shop_layout",
+      "player_id": "p_daa66d22",
+      "allocation_pct": 1,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 9000
+        },
+        {
+          "id": "b",
+          "weight": 1000
+        }
+      ],
+      "alloc_bucket": 8324,
+      "variant_bucket": 3293,
+      "expected": ""
+    },
+    {
+      "salt": "exp_shop_layout",
+      "player_id": "p_78dde6d4",
+      "allocation_pct": 0.5,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 5000
+        },
+        {
+          "id": "b",
+          "weight": 5000
+        }
+      ],
+      "alloc_bucket": 9752,
+      "variant_bucket": 5060,
+      "expected": ""
+    },
+    {
+      "salt": "exp_shop_layout",
+      "player_id": "p_17156086",
+      "allocation_pct": 0,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 3334
+        },
+        {
+          "id": "b",
+          "weight": 3333
+        },
+        {
+          "id": "c",
+          "weight": 3333
+        }
+      ],
+      "alloc_bucket": 4717,
+      "variant_bucket": 570,
+      "expected": ""
+    },
+    {
+      "salt": "exp_shop_layout",
+      "player_id": "p_b54cda38",
+      "allocation_pct": 100,
+      "variants": [
+        {
+          "id": "rollout",
+          "weight": 10000
+        }
+      ],
+      "alloc_bucket": 6134,
+      "variant_bucket": 4169,
+      "expected": "rollout"
+    },
+    {
+      "salt": "exp_shop_layout",
+      "player_id": "p_538453ea",
+      "allocation_pct": 50,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 9000
+        },
+        {
+          "id": "b",
+          "weight": 1000
+        }
+      ],
+      "alloc_bucket": 6003,
+      "variant_bucket": 4267,
+      "expected": ""
+    },
+    {
+      "salt": "exp_shop_layout",
+      "player_id": "p_f1bbcd9c",
+      "allocation_pct": 10,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 5000
+        },
+        {
+          "id": "b",
+          "weight": 5000
+        }
+      ],
+      "alloc_bucket": 1189,
+      "variant_bucket": 7895,
+      "expected": ""
+    },
+    {
+      "salt": "exp_shop_layout",
+      "player_id": "p_8ff3474e",
+      "allocation_pct": 1,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 3334
+        },
+        {
+          "id": "b",
+          "weight": 3333
+        },
+        {
+          "id": "c",
+          "weight": 3333
+        }
+      ],
+      "alloc_bucket": 3634,
+      "variant_bucket": 2998,
+      "expected": ""
+    },
+    {
+      "salt": "exp_shop_layout",
+      "player_id": "p_2e2ac100",
+      "allocation_pct": 0.5,
+      "variants": [
+        {
+          "id": "rollout",
+          "weight": 10000
+        }
+      ],
+      "alloc_bucket": 9412,
+      "variant_bucket": 246,
+      "expected": ""
+    },
+    {
+      "salt": "exp_shop_layout",
+      "player_id": "p_cc623ab2",
+      "allocation_pct": 0,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 9000
+        },
+        {
+          "id": "b",
+          "weight": 1000
+        }
+      ],
+      "alloc_bucket": 3463,
+      "variant_bucket": 7276,
+      "expected": ""
+    },
+    {
+      "salt": "rollout_winter_event",
+      "player_id": "p_00000018",
+      "allocation_pct": 100,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 5000
+        },
+        {
+          "id": "b",
+          "weight": 5000
+        }
+      ],
+      "alloc_bucket": 687,
+      "variant_bucket": 8079,
+      "expected": "b"
+    },
+    {
+      "salt": "rollout_winter_event",
+      "player_id": "p_9e3779ca",
+      "allocation_pct": 50,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 3334
+        },
+        {
+          "id": "b",
+          "weight": 3333
+        },
+        {
+          "id": "c",
+          "weight": 3333
+        }
+      ],
+      "alloc_bucket": 1377,
+      "variant_bucket": 5090,
+      "expected": "b"
+    },
+    {
+      "salt": "rollout_winter_event",
+      "player_id": "p_3c6ef37c",
+      "allocation_pct": 10,
+      "variants": [
+        {
+          "id": "rollout",
+          "weight": 10000
+        }
+      ],
+      "alloc_bucket": 4166,
+      "variant_bucket": 6531,
+      "expected": ""
+    },
+    {
+      "salt": "rollout_winter_event",
+      "player_id": "p_daa66d2e",
+      "allocation_pct": 1,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 9000
+        },
+        {
+          "id": "b",
+          "weight": 1000
+        }
+      ],
+      "alloc_bucket": 8666,
+      "variant_bucket": 2750,
+      "expected": ""
+    },
+    {
+      "salt": "rollout_winter_event",
+      "player_id": "p_78dde6e0",
+      "allocation_pct": 0.5,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 5000
+        },
+        {
+          "id": "b",
+          "weight": 5000
+        }
+      ],
+      "alloc_bucket": 6666,
+      "variant_bucket": 5194,
+      "expected": ""
+    },
+    {
+      "salt": "rollout_winter_event",
+      "player_id": "p_17156092",
+      "allocation_pct": 0,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 3334
+        },
+        {
+          "id": "b",
+          "weight": 3333
+        },
+        {
+          "id": "c",
+          "weight": 3333
+        }
+      ],
+      "alloc_bucket": 7437,
+      "variant_bucket": 9516,
+      "expected": ""
+    },
+    {
+      "salt": "rollout_winter_event",
+      "player_id": "p_b54cda44",
+      "allocation_pct": 100,
+      "variants": [
+        {
+          "id": "rollout",
+          "weight": 10000
+        }
+      ],
+      "alloc_bucket": 9286,
+      "variant_bucket": 5827,
+      "expected": "rollout"
+    },
+    {
+      "salt": "rollout_winter_event",
+      "player_id": "p_538453f6",
+      "allocation_pct": 50,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 9000
+        },
+        {
+          "id": "b",
+          "weight": 1000
+        }
+      ],
+      "alloc_bucket": 6938,
+      "variant_bucket": 672,
+      "expected": ""
+    },
+    {
+      "salt": "rollout_winter_event",
+      "player_id": "p_f1bbcda8",
+      "allocation_pct": 10,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 5000
+        },
+        {
+          "id": "b",
+          "weight": 5000
+        }
+      ],
+      "alloc_bucket": 6445,
+      "variant_bucket": 8590,
+      "expected": ""
+    },
+    {
+      "salt": "rollout_winter_event",
+      "player_id": "p_8ff3475a",
+      "allocation_pct": 1,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 3334
+        },
+        {
+          "id": "b",
+          "weight": 3333
+        },
+        {
+          "id": "c",
+          "weight": 3333
+        }
+      ],
+      "alloc_bucket": 2439,
+      "variant_bucket": 5537,
+      "expected": ""
+    },
+    {
+      "salt": "rollout_winter_event",
+      "player_id": "p_2e2ac10c",
+      "allocation_pct": 0.5,
+      "variants": [
+        {
+          "id": "rollout",
+          "weight": 10000
+        }
+      ],
+      "alloc_bucket": 3565,
+      "variant_bucket": 6997,
+      "expected": ""
+    },
+    {
+      "salt": "rollout_winter_event",
+      "player_id": "p_cc623abe",
+      "allocation_pct": 0,
+      "variants": [
+        {
+          "id": "control",
+          "weight": 9000
+        },
+        {
+          "id": "b",
+          "weight": 1000
+        }
+      ],
+      "alloc_bucket": 8361,
+      "variant_bucket": 2067,
+      "expected": ""
+    }
+  ]
+}

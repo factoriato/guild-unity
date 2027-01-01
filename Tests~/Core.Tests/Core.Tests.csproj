@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tests the engine-free core (Runtime/Core) with dotnet test. The Unity
+       package itself ignores folders ending in ~. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Factoriato.Guild.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Runtime/Core/**/*.cs" Link="Core/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="../../../../contracts/testvectors/*.json" Link="testvectors/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../../../../contracts/testvectors/assignment.json')" />
+    <None Include="testvectors/*.json" CopyToOutputDirectory="PreserveNewest" Condition="!Exists('../../../../contracts/testvectors/assignment.json')" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />
+    <PackageReference Include="xunit" Version="2.*" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.*" />
+  </ItemGroup>
+</Project>
